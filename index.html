@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100d24"><title>RANDOM POWER BATTLE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars"></div>
+<header><div class="brand">⚔ RANDOM POWER <span>BATTLE</span></div><div id="connection" class="pill">ยังไม่เชื่อมต่อ</div></header>
+<main>
+<section id="home" class="panel hero">
+ <div class="eyebrow">FANTASY MULTIPLAYER ARENA</div><h1>สุ่มพลัง<br><em>แล้วเข้าสู่สนาม!</em></h1>
+ <p>สุ่มเผ่าพันธุ์และความสามารถอย่างเท่าเทียม แล้วต่อสู้เพื่อเป็นผู้รอดคนสุดท้าย</p>
+ <div class="actions"><button class="primary" id="soloBtn">เล่นคนเดียวกับบอท</button><button class="secondary" id="onlineBtn">เล่นออนไลน์</button></div>
+ <small>รองรับ 1 คนกับบอท หรือออนไลน์ 2–6 คน · ออกแบบสำหรับมือถือและคอมพิวเตอร์</small>
+</section>
+<section id="setup" class="panel hidden">
+ <button class="back" data-back>← กลับ</button><h2>เล่นออนไลน์</h2>
+ <label>ชื่อผู้เล่น<input id="playerName" maxlength="16" placeholder="ใส่ชื่อของคุณ"></label>
+ <div class="actions"><button id="createRoom" class="primary">สร้างห้อง</button></div>
+ <div class="or">หรือเข้าร่วมห้อง</div>
+ <div class="joinrow"><input id="roomCode" maxlength="6" placeholder="รหัสห้อง 6 ตัว" autocapitalize="characters"><button id="joinRoom" class="secondary">เข้าห้อง</button></div>
+ <p id="onlineMsg" class="message"></p>
+</section>
+<section id="lobby" class="panel hidden">
+ <button class="back" data-back>← เมนูหลัก</button><div class="eyebrow">ห้องออนไลน์</div><h2>รหัสห้อง <strong id="roomCodeView">------</strong></h2>
+ <p>แชร์รหัสนี้ให้เพื่อนเข้าร่วมได้ สูงสุด 6 คน</p><div id="players" class="players"></div>
+ <div class="actions"><button id="readyBtn" class="secondary">พร้อมแล้ว</button><button id="startBtn" class="primary hidden">เริ่มการต่อสู้</button></div>
+ <p id="lobbyMsg" class="message"></p>
+</section>
+<section id="roulette" class="panel hidden">
+ <div class="eyebrow">YOUR DESTINY AWAITS</div><h2>วงล้อแห่งโชคชะตา</h2>
+ <div class="wheelgrid">
+  <div class="wheelcard"><div class="wheel" id="raceWheel"><span>?</span></div><h3>เผ่าพันธุ์</h3><p id="raceResult">รอการสุ่ม...</p></div>
+  <div class="wheelcard"><div class="wheel ability" id="abilityWheel"><span>?</span></div><h3>ความสามารถ</h3><p id="abilityResult">รอการสุ่ม...</p></div>
+ </div>
+ <button id="spinBtn" class="primary">สุ่มพลังของฉัน</button><p id="spinInfo" class="message"></p>
+</section>
+<section id="battle" class="panel hidden">
+ <div class="battlehead"><div><div class="eyebrow">BATTLE ARENA</div><h2>สนามประลอง</h2></div><div class="turn" id="turnLabel">รอเริ่มเกม</div></div>
+ <div id="fighters" class="fighters"></div>
+ <div class="arena"><div class="arenaicon">✦</div><div><b id="battleStatus">การต่อสู้เริ่มขึ้นแล้ว!</b><p id="battleLog">เลือกสกิลเพื่อเริ่มต่อสู้</p></div></div>
+ <div class="myfighter" id="myFighter"></div>
+ <div class="skillbar"><button class="skill" data-skill="attack"><b>⚔</b><span>โจมตี</span></button><button class="skill" data-skill="skill1"><b>✧</b><span id="skill1Name">สกิล 1</span></button><button class="skill" data-skill="skill2"><b>☄</b><span id="skill2Name">สกิล 2</span></button><button class="skill ultimate" data-skill="ultimate"><b>✹</b><span>ไม้ตาย</span></button></div>
+ <button id="leaveBattle" class="secondary">ออกจากสนาม</button>
+</section>
+</main>
+<footer>RANDOM POWER BATTLE <span>· Fantasy Arena</span></footer>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="game.js"></script>
+</body></html>
