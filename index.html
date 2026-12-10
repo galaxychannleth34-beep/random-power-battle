@@ -27,10 +27,16 @@
  <p>แชร์รหัสนี้ให้เพื่อนเข้าร่วม สูงสุด 6 คน</p><div id="players" class="players"></div>
  <div class="actions"><button id="readyBtn" class="secondary">พร้อมแล้ว</button><button id="startBtn" class="primary hidden">เริ่มการต่อสู้</button></div><p id="lobbyMsg" class="message"></p>
 </section>
-<section id="roulette" class="panel hidden">
- <div class="eyebrow">YOUR DESTINY AWAITS</div><h2>วงล้อแห่งโชคชะตา</h2>
- <div id="rollRoster" class="roll-roster"></div><p id="spinInfo" class="message">ทุกคนจะเห็นผลสุ่มของผู้เล่นในห้อง</p>
- <button id="spinBtn" class="primary">เข้าสู่สนามต่อสู้</button>
+<section id="roulette" class="panel roulette-panel hidden">
+ <div class="eyebrow">THE AWAKENING RITUAL</div><h2>พิธีปลุกพลังแห่งโชคชะตา</h2>
+ <p class="roulette-sub">ทุกคนจะได้เห็นวงล้อของผู้เล่นแต่ละคนหมุนทีละขั้น พร้อมการเปลี่ยนร่างตามผลที่ได้รับ</p>
+ <div class="roll-progress"><div id="rollProgressFill"></div></div>
+ <div class="roll-layout"><div class="roll-left">
+  <div class="active-player" id="activeRollPlayer">กำลังเตรียมผู้เล่น...</div>
+  <div class="wheel-stage"><div class="wheel-aura"></div><div class="wheel-pointer">▼</div><div class="roulette-wheel" id="rouletteWheel"><div class="wheel-core"><span id="wheelIcon">✦</span><b id="wheelCenter">DESTINY</b></div></div><div class="wheel-result" id="wheelResult">รอเริ่มการสุ่ม</div></div>
+  <div class="roll-category" id="rollCategory">วงล้อเผ่าพันธุ์</div><div class="roll-value" id="rollValue">ยังไม่ได้สุ่ม</div>
+  <button id="spinBtn" class="primary spin-main">เริ่มพิธีสุ่ม</button><p id="spinInfo" class="message">เผ่าพันธุ์ → พลังพิเศษ → อาวุธ</p>
+ </div><div class="roll-right"><div class="model-stage"><div class="model-glow"></div><canvas id="rollPreview" width="320" height="360"></canvas><div class="model-caption">YOUR AWAKENED FORM</div></div><div id="rollRoster" class="roll-roster"></div></div></div>
 </section>
 <section id="battle" class="panel arena-panel hidden">
  <div class="battlehead"><div><div class="eyebrow">REAL-TIME ACTION</div><h2>สนามประลอง</h2></div><div class="turn" id="turnLabel">กำลังต่อสู้</div></div>
