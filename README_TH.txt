@@ -1,3 +1,10 @@
+RANDOM POWER BATTLE — 3D ACTION RPG (Prototype v3 fixed)
+
+แก้ไขจากไฟล์ที่ผู้ใช้อัปโหลด:
+- ลบการประกาศตัวแปร $ ซ้ำใน game.js ซึ่งทำให้ ES module หยุดโหลดตั้งแต่เริ่มต้น
+- แก้ปีกกาปิดเกินใน makeFighter ซึ่งเป็น syntax error อีกจุดที่พบเมื่อตรวจไฟล์
+- ตรวจ syntax ของ game.js ในโหมด JavaScript module แล้ว และตรวจว่า ID ที่ game.js เรียกมีอยู่ใน index.html
+
 RANDOM POWER BATTLE — 3D ACTION RPG (Prototype v3)
 
 สิ่งที่เปลี่ยนในรุ่นนี้
